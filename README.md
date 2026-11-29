@@ -2,25 +2,37 @@
 
 This is an image-path compatibility resource for Kora Inventory. It is **not** the qb-inventory script or an inventory implementation.
 
-It lets legacy NUI code load item artwork from:
+The qb path is linked to the OX shim's image folder, so both legacy image URLs serve the same files without a second QB-side image copy:
 
 ```text
 nui://qb-inventory/html/images/<image>
+nui://ox_inventory/web/images/<image>
 ```
-
-When started with Kora Inventory, the one-time sync copies image files from `kora_inventory/images/` into this resource's `html/images/` folder. The generated images are ignored by Git and are not committed here.
 
 ## Install
 
-1. Place this repository in your resources directory as `qb-inventory` (for example, under `[compat]`). Do not run the real qb-inventory resource at the same time.
-2. Ensure this resource and `kora_inventory` are started. The sync waits for Kora Inventory, copies the current images, refreshes the resource packfile, and restarts this resource once if files were copied.
-3. Keep this resource running so clients can load the NUI image URLs.
+1. Place this repository in your resources directory as `qb-inventory`.
+2. Install the [Kora ox_inventory image shim](https://github.com/KoraFiveM/ox_inventory) as `ox_inventory` and Kora Inventory as `kora_inventory`.
+3. Stop the resources before changing the folder link.
+4. Create the link, passing the two resource folder paths:
 
-If the server restricts resource command execution, allow this resource to run `refresh` and `restart` in `server.cfg`:
+   **Windows PowerShell** (no administrator prompt is needed):
 
-```cfg
-add_ace resource.qb-inventory command.refresh allow
-add_ace resource.qb-inventory command.restart allow
-```
+   ```powershell
+   .\install.ps1 -QbResourcePath 'C:\server\resources\[compat]\qb-inventory' -OxResourcePath 'C:\server\resources\[compat]\ox_inventory'
+   ```
 
-The sync runs once per resource start. Restart `qb-inventory` after adding or changing files in `kora_inventory/images/`.
+   **Linux:**
+
+   ```bash
+   chmod +x install.sh
+   ./install.sh '/server/resources/[compat]/qb-inventory' '/server/resources/[compat]/ox_inventory'
+   ```
+
+   If `html/images` is already a real folder, the installer moves it to a timestamped backup before creating the link. Review that backup after installation.
+5. Start Kora Inventory and both image shims. The OX shim copies the current Kora images into `ox_inventory/web/images` on its first run.
+6. After that copy finishes, run `refresh` and `restart qb-inventory` (or restart the server) so the QB resource pack includes the linked files.
+
+The qb manifest already lists `html/images/*` and `html/images/**/*`. The link is created on the server filesystem by the installer, not by FiveM Lua, so no `add_filesystem_permission` entry is needed. Keep both shims running to serve their NUI URLs.
+
+The OX sync is one-shot. After adding or changing Kora images, restart `ox_inventory`, then refresh and restart `qb-inventory`.
