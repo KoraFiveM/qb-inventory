@@ -1,6 +1,6 @@
-# Kora qb-inventory Image Compatibility
+# qb-inventory (Kora compatibility shim)
 
-This is an image-path compatibility resource for Kora Inventory. It is **not** the qb-inventory script or an inventory implementation.
+Kora compatibility shim for scripts that expect `qb-inventory` item images. It serves image paths for `kora_inventory` and is **not** the qb-inventory script or an inventory implementation.
 
 The qb path is linked to the OX shim's image folder, so both legacy image URLs serve the same files without a second QB-side image copy:
 
@@ -9,7 +9,9 @@ nui://qb-inventory/html/images/<image>
 nui://ox_inventory/web/images/<image>
 ```
 
-## Install
+## Requirements and installation
+
+Requires `kora_inventory` and the `ox_inventory` image shim. Only needed when legacy scripts reference `nui://qb-inventory/...` images; the Kora installer / txAdmin recipe handles it. Manually:
 
 1. Place this repository in your resources directory as `qb-inventory`.
 2. Install the [Kora ox_inventory image shim](https://github.com/KoraFiveM/ox_inventory) as `ox_inventory` and Kora Inventory as `kora_inventory`.
@@ -36,3 +38,7 @@ nui://ox_inventory/web/images/<image>
 The qb manifest already lists `html/images/*` and `html/images/**/*`. The link is created on the server filesystem by the installer, not by FiveM Lua, so no `add_filesystem_permission` entry is needed. Keep both shims running to serve their NUI URLs.
 
 The OX sync is one-shot. After adding or changing Kora images, restart `ox_inventory`, then refresh and restart `qb-inventory`.
+
+## Licence
+
+See [LICENSE](LICENSE).
