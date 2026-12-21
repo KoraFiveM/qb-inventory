@@ -29,7 +29,7 @@ Requires a kora_inventory build that includes `server/compat/image_links.js`.
 - Each item's `image` filename (what `QBCore.Shared.Items[name].image` holds).
 - `<item name>.png` for every item, for scripts that build the name by hand.
 
-Each name points at the artwork kora_inventory's own UI shows for that item (from `kora_inventory/images/`, or the legacy set in `kora_inventory/html/images/` where `images/` has none). That may be a `.webp` file behind a `.png` name; the browser picks the decoder from the file's contents. Nothing else is linked, because FXServer sends a link's bytes to players under every name it has.
+Each name points at the artwork kora_inventory's own UI shows for that item (from `kora_inventory/images/`, the only copy of the artwork). That may be a `.webp` file behind a `.png` name; the browser picks the decoder from the file's contents. Nothing else is linked, because FXServer sends a link's bytes to players under every name it has.
 
 Files you put in `html/images/` yourself are never overwritten or removed. Links are symbolic links; on Windows without the symlink privilege (Developer Mode or administrator) hard links are used instead, which need both resources on the same drive.
 
@@ -42,3 +42,7 @@ Files you put in `html/images/` yourself are never overwritten or removed. Links
 
 - `image_links.permission_missing` in the kora_inventory log: the `add_filesystem_permission` line above is missing from `server.cfg`.
 - Images still 404: check that kora_inventory logged `image_links.synced` for `qb-inventory`, and that this folder is named exactly `qb-inventory`.
+
+## Licence
+
+See [LICENSE](LICENSE).
